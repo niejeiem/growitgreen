@@ -1,0 +1,531 @@
+
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grow It Green &amp; Computer Science</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+    body {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      width: 100%;
+      height: 100%;
+    }
+
+    html {
+      height: 100%;
+      width: 100%;
+    }
+
+    .page-wrapper {
+      width: 100%;
+      min-height: 100%;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      overflow-y: auto;
+    }
+
+    .content-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 60px 40px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 60px;
+      background: rgba(255, 255, 255, 0.95);
+      padding: 50px 40px;
+      border-radius: 20px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    h1 {
+      font-size: 48px;
+      margin: 0 0 20px 0;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .subtitle {
+      font-size: 24px;
+      color: #555;
+      margin: 0;
+    }
+
+    .icon-large {
+      font-size: 64px;
+      margin-bottom: 20px;
+    }
+
+    .section {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 40px;
+      border-radius: 20px;
+      margin-bottom: 30px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+    }
+
+    .section h2 {
+      font-size: 36px;
+      margin: 0 0 30px 0;
+      color: #667eea;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .section-icon {
+      font-size: 42px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+      margin-top: 30px;
+    }
+
+    .info-card {
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      padding: 30px;
+      border-radius: 15px;
+      border-left: 5px solid #667eea;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .info-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+    }
+
+    .info-card h3 {
+      font-size: 22px;
+      margin: 0 0 15px 0;
+      color: #333;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .card-icon {
+      font-size: 28px;
+    }
+
+    .info-card p {
+      font-size: 16px;
+      color: #555;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    .cs-applications {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      margin-top: 30px;
+    }
+
+    .cs-card {
+      background: white;
+      padding: 35px;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+      border-top: 4px solid #764ba2;
+      transition: transform 0.3s ease;
+    }
+
+    .cs-card:hover {
+      transform: scale(1.03);
+    }
+
+    .cs-card h3 {
+      font-size: 24px;
+      margin: 0 0 15px 0;
+      color: #764ba2;
+    }
+
+    .cs-card .tech-icon {
+      font-size: 48px;
+      margin-bottom: 20px;
+      display: block;
+    }
+
+    .cs-card ul {
+      list-style: none;
+      padding: 0;
+      margin: 15px 0 0 0;
+    }
+
+    .cs-card li {
+      font-size: 15px;
+      color: #666;
+      padding: 8px 0;
+      padding-left: 25px;
+      position: relative;
+      line-height: 1.5;
+    }
+
+    .cs-card li:before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: #667eea;
+      font-weight: bold;
+    }
+
+    .project-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 25px;
+      margin-top: 30px;
+    }
+
+    .project-card {
+      background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .project-card h3 {
+      font-size: 22px;
+      margin: 0 0 15px 0;
+      color: #333;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .project-card p {
+      font-size: 16px;
+      color: #555;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    @media (max-width: 768px) {
+      .content-container {
+        padding: 30px 20px;
+      }
+
+      h1 {
+        font-size: 36px;
+      }
+
+      .subtitle {
+        font-size: 20px;
+      }
+
+      .section h2 {
+        font-size: 28px;
+      }
+
+      .section {
+        padding: 25px;
+      }
+
+      header {
+        padding: 35px 25px;
+      }
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body>
+  <div class="page-wrapper">
+   <div class="content-container">
+    <header>
+     <div class="icon-large">
+      🌱
+     </div>
+     <h1 id="main-title">Grow It Green Meets Computer Science</h1>
+     <p class="subtitle" id="subtitle">Discover how coding and tech help create a greener planet!</p>
+    </header>
+    <main>
+     <section class="section">
+      <h2 id="what-is-heading"><span class="section-icon">🌿</span><span>What is Grow It Green?</span></h2>
+      <div class="info-grid">
+       <div class="info-card">
+        <h3><span class="card-icon">🏫</span>Urban Gardens</h3>
+        <p>Grow It Green transforms empty city lots and school yards into beautiful, productive gardens where communities can grow fresh food together.</p>
+       </div>
+       <div class="info-card">
+        <h3><span class="card-icon">👥</span>Community Power</h3>
+        <p>Young people and neighbors work together to plan, plant, and maintain gardens that bring healthy food and green spaces to their neighborhoods.</p>
+       </div>
+       <div class="info-card">
+        <h3><span class="card-icon">🌍</span>Environmental Impact</h3>
+        <p>These gardens reduce food miles, create habitats for pollinators, improve air quality, and teach sustainable growing practices.</p>
+       </div>
+       <div class="info-card">
+        <h3><span class="card-icon">📚</span>Learning Labs</h3>
+        <p>Gardens become outdoor classrooms where students learn about biology, ecology, nutrition, and how to be environmental stewards.</p>
+       </div>
+      </div>
+     </section>
+     <section class="section">
+      <h2 id="cs-role-heading"><span class="section-icon">💻</span><span>How Computer Science Helps</span></h2>
+      <div class="cs-applications">
+       <div class="cs-card"><span class="tech-icon">📊</span>
+        <h3>Data Analysis</h3>
+        <ul>
+         <li>Track plant growth over time</li>
+         <li>Monitor soil moisture and nutrients</li>
+         <li>Analyze weather patterns for planting</li>
+         <li>Measure harvest yields and success rates</li>
+         <li>Create graphs to visualize garden health</li>
+        </ul>
+       </div>
+       <div class="cs-card"><span class="tech-icon">🤖</span>
+        <h3>Automation &amp; IoT</h3>
+        <ul>
+         <li>Smart irrigation systems that water efficiently</li>
+         <li>Sensors that detect when plants need water</li>
+         <li>Automated alerts for garden maintenance</li>
+         <li>Temperature and humidity monitoring</li>
+         <li>Camera systems to track plant progress</li>
+        </ul>
+       </div>
+       <div class="cs-card"><span class="tech-icon">🌐</span>
+        <h3>Apps &amp; Websites</h3>
+        <ul>
+         <li>Garden planning and design tools</li>
+         <li>Plant identification apps</li>
+         <li>Community coordination platforms</li>
+         <li>Educational resources and tutorials</li>
+         <li>Harvest tracking and sharing systems</li>
+        </ul>
+       </div>
+       <div class="cs-card"><span class="tech-icon">🔬</span>
+        <h3>Machine Learning</h3>
+        <ul>
+         <li>Predict best planting times</li>
+         <li>Identify plant diseases from photos</li>
+         <li>Recommend optimal crop combinations</li>
+         <li>Forecast harvest quantities</li>
+         <li>Detect pest problems early</li>
+        </ul>
+       </div>
+      </div>
+     </section>
+     <section class="section">
+      <h2 id="projects-heading"><span class="section-icon">🚀</span><span>Cool Projects You Could Build</span></h2>
+      <div class="project-list">
+       <div class="project-card">
+        <h3>💧 Smart Watering System</h3>
+        <p>Code a sensor that measures soil moisture and sends alerts when plants need water. Use Arduino or Raspberry Pi to automate watering!</p>
+       </div>
+       <div class="project-card">
+        <h3>📱 Garden Journal App</h3>
+        <p>Create a mobile app where gardeners log what they plant, track growth, take photos, and share tips with the community.</p>
+       </div>
+       <div class="project-card">
+        <h3>🌡️ Weather Station</h3>
+        <p>Build a device that collects temperature, rainfall, and humidity data to help predict the best times to plant and harvest.</p>
+       </div>
+       <div class="project-card">
+        <h3>🎮 Garden Game</h3>
+        <p>Design an educational game that teaches players about sustainable gardening, composting, and growing food in cities.</p>
+       </div>
+       <div class="project-card">
+        <h3>📈 Data Dashboard</h3>
+        <p>Create a website that displays real-time garden data with cool charts showing plant growth, water usage, and harvest totals.</p>
+       </div>
+       <div class="project-card">
+        <h3>🔍 Plant ID Tool</h3>
+        <p>Use image recognition to help identify plants, vegetables, or pests. Perfect for learning what's growing in the garden!</p>
+       </div>
+      </div>
+     </section>
+     <section class="section">
+      <h2 id="uae-heading"><span class="section-icon">🇦🇪</span><span>Computer Science in Grow It Green UAE</span></h2>
+      <div class="info-grid">
+       <div class="info-card">
+        <h3><span class="card-icon">🏜️</span>Desert Agriculture Tech</h3>
+        <p>UAE uses AI-powered systems to monitor desert gardens, analyzing sand composition and extreme heat conditions to optimize growing in challenging climates.</p>
+       </div>
+       <div class="info-card">
+        <h3><span class="card-icon">💧</span>Water Conservation Software</h3>
+        <p>Advanced algorithms calculate precise water needs in one of the world's driest regions, reducing waste by up to 70% through smart drip irrigation systems.</p>
+       </div>
+       <div class="info-card">
+        <h3><span class="card-icon">🌡️</span>Climate Control Systems</h3>
+        <p>IoT sensors and machine learning predict temperature spikes and automatically adjust shade structures and cooling systems in UAE's extreme heat.</p>
+       </div>
+       <div class="info-card">
+        <h3><span class="card-icon">📊</span>Sustainability Tracking</h3>
+        <p>Data analytics platforms measure carbon reduction, water savings, and food production, helping UAE meet its Vision 2030 sustainability goals.</p>
+       </div>
+       <div class="info-card">
+        <h3><span class="card-icon">🌐</span>Community Connection Apps</h3>
+        <p>Mobile platforms connect Emirati gardeners, schools, and communities to share desert-adapted growing techniques and coordinate urban farming projects.</p>
+       </div>
+       <div class="info-card">
+        <h3><span class="card-icon">🤖</span>Automated Greenhouses</h3>
+        <p>Computer-controlled vertical farms and hydroponic systems use robotics and AI to grow food year-round, even in 50°C summer temperatures.</p>
+       </div>
+      </div>
+     </section>
+    </main>
+   </div>
+  </div>
+  <script>
+    const defaultConfig = {
+      background_color: "#22c55e",
+      secondary_surface_color: "#ffffff",
+      text_color: "#333333",
+      primary_action_color: "#16a34a",
+      secondary_action_color: "#4ade80",
+      font_family: "Segoe UI",
+      font_size: 16,
+      main_title: "Grow It Green Meets Computer Science",
+      subtitle: "Discover how coding and tech help create a greener planet!",
+      what_is_heading: "What is Grow It Green?",
+      cs_role_heading: "How Computer Science Helps",
+      projects_heading: "Cool Projects You Could Build",
+      uae_heading: "Computer Science in Grow It Green UAE"
+    };
+
+    async function onConfigChange(config) {
+      const bgColor = config.background_color || defaultConfig.background_color;
+      const surfaceColor = config.secondary_surface_color || defaultConfig.secondary_surface_color;
+      const textColor = config.text_color || defaultConfig.text_color;
+      const primaryColor = config.primary_action_color || defaultConfig.primary_action_color;
+      const secondaryColor = config.secondary_action_color || defaultConfig.secondary_action_color;
+      const fontFamily = config.font_family || defaultConfig.font_family;
+      const fontSize = config.font_size || defaultConfig.font_size;
+
+      document.querySelector('.page-wrapper').style.background = `linear-gradient(135deg, ${bgColor} 0%, ${primaryColor} 100%)`;
+      
+      document.querySelectorAll('.section, header').forEach(el => {
+        el.style.background = `rgba(${hexToRgb(surfaceColor)}, 0.95)`;
+      });
+
+      document.querySelectorAll('h1, h2, h3, p, li').forEach(el => {
+        el.style.color = textColor;
+      });
+
+      document.querySelectorAll('.section h2').forEach(el => {
+        el.style.color = secondaryColor;
+      });
+
+      document.querySelectorAll('.cs-card h3').forEach(el => {
+        el.style.color = primaryColor;
+      });
+
+      document.querySelector('h1').style.background = `linear-gradient(135deg, ${bgColor} 0%, ${primaryColor} 100%)`;
+      document.querySelector('h1').style.webkitBackgroundClip = 'text';
+      document.querySelector('h1').style.webkitTextFillColor = 'transparent';
+      document.querySelector('h1').style.backgroundClip = 'text';
+
+      const baseFontStack = 'Tahoma, Geneva, Verdana, sans-serif';
+      document.body.style.fontFamily = `${fontFamily}, ${baseFontStack}`;
+
+      document.querySelector('h1').style.fontSize = `${fontSize * 3}px`;
+      document.querySelector('.subtitle').style.fontSize = `${fontSize * 1.5}px`;
+      document.querySelectorAll('.section h2').forEach(el => {
+        el.style.fontSize = `${fontSize * 2.25}px`;
+      });
+      document.querySelectorAll('.info-card h3, .project-card h3').forEach(el => {
+        el.style.fontSize = `${fontSize * 1.375}px`;
+      });
+      document.querySelectorAll('.cs-card h3').forEach(el => {
+        el.style.fontSize = `${fontSize * 1.5}px`;
+      });
+      document.querySelectorAll('.info-card p, .project-card p, .cs-card li').forEach(el => {
+        el.style.fontSize = `${fontSize}px`;
+      });
+
+      document.getElementById('main-title').textContent = config.main_title || defaultConfig.main_title;
+      document.getElementById('subtitle').textContent = config.subtitle || defaultConfig.subtitle;
+      document.getElementById('what-is-heading').innerHTML = `<span class="section-icon">🌿</span><span>${config.what_is_heading || defaultConfig.what_is_heading}</span>`;
+      document.getElementById('cs-role-heading').innerHTML = `<span class="section-icon">💻</span><span>${config.cs_role_heading || defaultConfig.cs_role_heading}</span>`;
+      document.getElementById('projects-heading').innerHTML = `<span class="section-icon">🚀</span><span>${config.projects_heading || defaultConfig.projects_heading}</span>`;
+      document.getElementById('uae-heading').innerHTML = `<span class="section-icon">🇦🇪</span><span>${config.uae_heading || defaultConfig.uae_heading}</span>`;
+    }
+
+    function hexToRgb(hex) {
+      const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+      return result ? `${parseInt(result[1], 16)}, ${parseInt(result[2], 16)}, ${parseInt(result[3], 16)}` : '255, 255, 255';
+    }
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities: (config) => ({
+          recolorables: [
+            {
+              get: () => config.background_color || defaultConfig.background_color,
+              set: (value) => {
+                config.background_color = value;
+                window.elementSdk.setConfig({ background_color: value });
+              }
+            },
+            {
+              get: () => config.secondary_surface_color || defaultConfig.secondary_surface_color,
+              set: (value) => {
+                config.secondary_surface_color = value;
+                window.elementSdk.setConfig({ secondary_surface_color: value });
+              }
+            },
+            {
+              get: () => config.text_color || defaultConfig.text_color,
+              set: (value) => {
+                config.text_color = value;
+                window.elementSdk.setConfig({ text_color: value });
+              }
+            },
+            {
+              get: () => config.primary_action_color || defaultConfig.primary_action_color,
+              set: (value) => {
+                config.primary_action_color = value;
+                window.elementSdk.setConfig({ primary_action_color: value });
+              }
+            },
+            {
+              get: () => config.secondary_action_color || defaultConfig.secondary_action_color,
+              set: (value) => {
+                config.secondary_action_color = value;
+                window.elementSdk.setConfig({ secondary_action_color: value });
+              }
+            }
+          ],
+          borderables: [],
+          fontEditable: {
+            get: () => config.font_family || defaultConfig.font_family,
+            set: (value) => {
+              config.font_family = value;
+              window.elementSdk.setConfig({ font_family: value });
+            }
+          },
+          fontSizeable: {
+            get: () => config.font_size || defaultConfig.font_size,
+            set: (value) => {
+              config.font_size = value;
+              window.elementSdk.setConfig({ font_size: value });
+            }
+          }
+        }),
+        mapToEditPanelValues: (config) => new Map([
+          ["main_title", config.main_title || defaultConfig.main_title],
+          ["subtitle", config.subtitle || defaultConfig.subtitle],
+          ["what_is_heading", config.what_is_heading || defaultConfig.what_is_heading],
+          ["cs_role_heading", config.cs_role_heading || defaultConfig.cs_role_heading],
+          ["projects_heading", config.projects_heading || defaultConfig.projects_heading],
+          ["uae_heading", config.uae_heading || defaultConfig.uae_heading]
+        ])
+      });
+    }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9a3ee432c38f5633',t:'MTc2NDA1MDA2Ni4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
+
